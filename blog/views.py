@@ -1,3 +1,9 @@
-from django.shortcuts import render
+from django.views import generic
 
-# Create your views here.
+from . import models
+
+
+class ArticleListView(generic.ListView):
+    model = models.Article
+    context_object_name = 'articles'
+    template_name = 'blog/article_list.html'
