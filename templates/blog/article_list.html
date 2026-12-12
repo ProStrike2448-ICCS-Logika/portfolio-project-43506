@@ -1,8 +1,3 @@
-{% extends "../base.html" %}
-{% block content %}
-  <ul>
-    {% for article in articles %}
-      <li><a href="#">{{ article }}</a></li>
-    {% endfor %}
-  </ul>
-{% endblock content %}
+{% for article in articles %}
+  <li><a href="{% url "blog:article-detail" article.pk %}">{{ article }}</a></li>
+{% endfor %}

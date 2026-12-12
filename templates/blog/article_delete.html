@@ -1,0 +1,9 @@
+{% extends "../base.html" %}
+{% block content %}
+  <form method="post">
+    {% csrf_token %}
+    <h2>Ви впевнені, що хочете видалити статтю "{{ article }}"?</h2>
+    <button type="submit" class="btn btn-danger">Так</button>
+  </form>
+  <a href="{% url "blog:article-detail" article.pk %}">Ні</a>
+{% endblock content %}

@@ -1,0 +1,24 @@
+{% extends "../base.html" %}
+{% block content %}
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="fieldWrapper">
+        {{ field.errors }}
+        {{ field.label_tag }} {{ field }}
+        {% if field.name == "categories" %}
+          <a href="#"
+             data-url="{% url 'blog:category-create' %}"
+             onclick="addCategory(this); return false;">+</a>
+        {% elif field.name == "tags" %}
+          <a href="#"
+             data-url="{% url 'blog:tag-create' %}"
+             onclick="addTag(this); return false;">+</a>
+        {% endif %}
+      </div>
+    {% endfor %}
+    <button type="submit">Створити</button>
+  </form>
+  {% load static %}
+  <script src="{% static "js/article_create.js" %}"></script>
+{% endblock content %}
