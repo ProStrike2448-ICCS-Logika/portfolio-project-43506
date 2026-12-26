@@ -19,4 +19,4 @@ RUN python manage.py collectstatic --no-input
 
 EXPOSE 8000
 
-ENTRYPOINT ['gunicorn', 'my_blog.wsgi', '-b', '0.0.0.0:8000']
+ENTRYPOINT ['uvicorn', 'my_blog.wsgi:app', '--host', '0.0.0.0', '--port', '8000']
