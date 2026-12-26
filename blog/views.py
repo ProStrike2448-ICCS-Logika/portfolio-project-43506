@@ -3,8 +3,13 @@ from django.http import HttpRequest, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.views import generic
+from rest_framework import generics
 
-from . import forms, models
+from . import forms, models, serializers
+
+
+class IndexView(generic.RedirectView):
+    pattern_name = 'blog:index'
 
 
 class CategoryCreateView(generic.CreateView):
@@ -71,3 +76,13 @@ class ArticleDeleteView(generic.DeleteView):
     model = models.Article
     template_name = 'blog/article_delete.html'
     success_url = reverse_lazy('blog:index')
+
+
+class ArticleListAPI(generics.ListCreateAPIView):
+    queryset = models.Article.objects.all()
+    serializer_class = serializers.ArticleSerializer
+
+
+class ArticleDetailAPI(generics.RetrieveUpdateDestroyAPIView):
+    queryset = models.Article.objects.all()
+    serializer_class = serializers.ArticleSerializer
