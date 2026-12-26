@@ -1,0 +1,16 @@
+{% extends "../base.html" %}
+{% block content %}
+  {% load static %}
+  <ul class="articles-container">
+    {% include "./article_list.html" %}
+  </ul>
+  <div class="d-flex justify-content-center">
+    <button class="btn btn-primary" type="button" onClick="showMore()">Показати ще</button>
+  </div>
+  {% include "../pagination.html" %}
+  <input type="hidden"
+         id="page-cur"
+         name="pageCur"
+         value="{{ page_obj.number }}">
+  <script src="{% static "js/article_list.js" %}"></script>
+{% endblock content %}
